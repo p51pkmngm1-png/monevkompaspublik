@@ -448,6 +448,25 @@
       .hi-meta span{font-size:10.5px;padding:1px 8px}
       .tip-grid{grid-template-columns:1fr}
     }
+    /* ===== Bagian A dan B bersisian (layar lebar), bertumpuk (layar kecil/Android) ===== */
+    .ab-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+    .ab-card .dimension:first-child{margin-top:0}
+    .ab-card .dimension{position:sticky;top:0;z-index:2;background:#fff;margin:0 0 4px;padding:2px 0 10px;border-bottom:1px solid var(--line);box-shadow:0 -24px 0 #fff}
+    .ab-card .dimension+.question{border-top:0}
+    @media(min-width:1100px){
+      .ab-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;margin-bottom:15px}
+      .ab-card{margin-bottom:0}
+      .ab-card .question{padding:13px 0}
+      .ab-card .qtext{font-size:14.5px;min-height:2.9em}
+      .ab-card .rating-cards{gap:6px}
+      .ab-card .rating-number{min-height:54px;font-size:19px}
+      .ab-card .rating-label{font-size:10px}
+    }
+    @media(min-width:900px) and (max-width:1099px){
+      body.hide-left .ab-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin-bottom:12px}
+      body.hide-left .ab-card{margin-bottom:0}
+    }
+    @media(max-width:899px){.ab-card .dimension{position:static}}
   </style>
 </head>
 <body class="app-mode">
@@ -552,9 +571,7 @@
 
 
     <div class="items" id="itemsScroll">
-    <section class="card">
-      <div id="questions"></div>
-    </section>
+    <div class="ab-grid" id="questions"></div>
 
     <section class="card">
       <h2 class="section-title">C. Kepuasan Keseluruhan</h2>
@@ -645,13 +662,13 @@ $("scaleLegend").innerHTML=SCALE.map(o=>`<div class="scale-item"><strong>${o.val
 function ratingCards(name,scale){
   return scale.map(o=>`<label class="rating-card"><input type="radio" name="${name}" value="${o.value}"><span class="rating-number">${o.value}<span class="rating-label">${o.label}</span></span></label>`).join("");
 }
-$("questions").innerHTML=SECTIONS.map(s=>`
+$("questions").innerHTML=SECTIONS.map(s=>`<section class="card ab-card" aria-label="${esc(s.name)}">
   <div class="dimension"><div class="number">${s.code}</div><div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p></div></div>
   ${s.items.map(q=>`<div class="question">
       <span class="qtag">${q.id} · ${esc(q.tag)}</span>
       <p class="qtext">${esc(q.text)}</p>
       <div class="rating-cards">${ratingCards(q.id,SCALE)}</div>
-    </div>`).join("")}`).join("");
+    </div>`).join("")}</section>`).join("");
 $("c1Cards").innerHTML=ratingCards("C1",C1_SCALE);
 
 /* Semua isian wajib, dihitung otomatis */
