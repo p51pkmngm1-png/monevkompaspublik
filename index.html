@@ -9,10 +9,13 @@
   <meta name="format-detection" content="telephone=no">
   <title>MONEV KOMPAS PUBLIK | Pengalaman Pelayanan</title>
   <style>
+    /* Skala tampilan keseluruhan: 0.75 = 75% dari ukuran semula (ubah angka ini untuk memperbesar/memperkecil) */
+    :root{--z:.75}
+    html{zoom:var(--z)}
     :root{--green:#145c50;--green2:#17836c;--mint:#e1f1e9;--bg:#f3f8f6;--ink:#173f38;--muted:#64756e;--line:#dce9e3;--white:#fff}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.5}
-    .wrap{max-width:1440px;margin:0 auto;padding:20px 14px 40px}
+    .wrap{max-width:calc(1440px / var(--z));margin:0 auto;padding:20px 14px 40px}
     .layout{display:grid;grid-template-columns:350px minmax(0,1fr);gap:18px;align-items:start}
     .side{display:flex;flex-direction:column;gap:12px}
     .side .card{margin-bottom:0}
@@ -43,7 +46,7 @@
     }
     @media(max-width:1199px){
       .panel-toggles{display:grid;grid-template-columns:1fr}
-      .sync-side{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(88vw,380px);display:block;overflow-y:auto;background:var(--bg);padding:10px;border-radius:18px 0 0 18px;transform:translateX(105%);transition:transform .25s ease;box-shadow:-4px 0 22px rgba(0,0,0,.18)}
+      .sync-side{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(calc(88vw / var(--z)),380px);display:block;overflow-y:auto;background:var(--bg);padding:10px;border-radius:18px 0 0 18px;transform:translateX(105%);transition:transform .25s ease;box-shadow:-4px 0 22px rgba(0,0,0,.18)}
       .sync-side.open{transform:none}
       .sync-side .card{margin-bottom:10px}
       .sync-side .side-headcard{position:sticky;top:-10px;z-index:2}
@@ -60,8 +63,8 @@
     #questions .dimension:first-child{margin-top:0}
     /* Desktop: layout seperti aplikasi — hanya kolom isian yang di-scroll */
     @media(min-width:900px){
-      body.app-mode{height:100vh;overflow:hidden}
-      body.app-mode .wrap{height:100vh;display:flex;flex-direction:column;padding-bottom:12px}
+      body.app-mode{height:calc(100vh / var(--z));overflow:hidden}
+      body.app-mode .wrap{height:calc(100vh / var(--z));display:flex;flex-direction:column;padding-bottom:12px}
       body.app-mode .hero{position:relative;flex:none}
       body.app-mode #surveyTab{flex:1;min-height:0}
       body.app-mode #surveyForm,body.app-mode .layout{height:100%;min-height:0}
@@ -85,7 +88,7 @@
     .main{min-width:0}
     @media(max-width:899px){
       .layout{display:block}
-      .side{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(88vw,370px);max-height:none;border-radius:0 18px 18px 0;background:var(--bg);padding:10px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:4px 0 22px rgba(0,0,0,.18)}
+      .side{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(calc(88vw / var(--z)),370px);max-height:none;border-radius:0 18px 18px 0;background:var(--bg);padding:10px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:4px 0 22px rgba(0,0,0,.18)}
       .side{display:block;overflow-y:auto}
       .side-headcard{position:sticky;top:-10px;z-index:2;margin-bottom:10px!important;box-shadow:0 4px 10px rgba(20,92,80,.08)}
       .side.open{transform:none}
@@ -220,7 +223,7 @@
       input[type="date"],input[type="text"],select{min-height:50px;font-size:16px}
       select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#145c50 50%),linear-gradient(135deg,#145c50 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
       /* panel geser: penuh tinggi layar Android (alamat bar dinamis) */
-      .side,.sync-side{height:100dvh;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+      .side,.sync-side{height:calc(100dvh / var(--z));padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
       /* bar bawah tetap: progres + Kirim Penilaian selalu terjangkau jempol */
       #submitHomeMain .submit-card{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;border-radius:16px 16px 0 0;border-bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(20,92,80,.14)}
       #submitHomeMain .submit-grid{gap:10px}
