@@ -466,7 +466,59 @@
       body.hide-left .ab-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start;margin-bottom:12px}
       body.hide-left .ab-card{margin-bottom:0}
     }
-    @media(max-width:899px){.ab-card .dimension{position:static}}
+    @media(max-width:899px){.ab-card .dimension{position:static;box-shadow:none}}
+    /* ===== Satu kartu ringkas: petunjuk pengisian + cara menilai ===== */
+    .tip-one{background:linear-gradient(135deg,#e6f5ee,#d3ece1);border:1px solid #b6dbc9;border-left:5px solid var(--green2);border-radius:14px;color:#173f38}
+    .tip-one-head{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:10px 14px;font:inherit;color:#0f4d42;cursor:pointer;text-align:left}
+    .tip-one-head b{font-size:14px;flex:1}
+    .tip-one-head .tip-ico{width:24px;height:24px;border-radius:7px;font-size:13px;display:grid;place-items:center;background:#fff;color:var(--green2);flex:none}
+    .tip-one-chev{font-size:12px;transition:transform .2s;color:#3f6a5d}
+    .tip-one.folded .tip-one-chev{transform:rotate(-90deg)}
+    .tip-one.folded .tip-one-body{display:none}
+    .tip-one-body{padding:0 14px 11px}
+    .tip-inline{margin:0;padding-left:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 22px;font-size:13px;line-height:1.45}
+    .legend-mini{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px;font-size:12px}
+    .lm-lbl{font-weight:bold;color:#3f6a5d;margin-right:2px}
+    .lm-list{display:contents}
+    .lm{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #b6dbc9;border-radius:999px;padding:2px 9px 2px 3px;color:#33584d;white-space:nowrap}
+    .lm b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--green2);color:#fff;font-size:11px}
+    @media(max-width:1099px){.tip-inline{grid-template-columns:1fr}}
+    @media(max-width:899px){
+      .tip-one-head{padding:9px 12px}
+      .tip-one-head b{font-size:13px}
+      .tip-one-body{padding:0 12px 10px}
+      .tip-inline{font-size:12.5px}
+      .legend-mini{gap:4px;font-size:11px}
+      .lm{padding:1px 7px 1px 2px}
+      .lm b{width:16px;height:16px;font-size:10px}
+    }
+    /* ===== Kartu petunjuk: rapi dua kolom ===== */
+    .tip-one-head{padding:10px 16px}
+    .tip-one-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;padding:0 16px 14px}
+    .tip-col{min-width:0}
+    .tip-col+.tip-col{border-left:1px solid #b6dbc9;padding-left:18px;margin-left:18px}
+    .tip-sub{font-size:11px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:#3f6a5d;margin:0 0 7px}
+    .tip-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+    .tip-list li{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.35;color:#173f38}
+    .tn{flex:none;width:20px;height:20px;border-radius:50%;background:var(--green2);color:#fff;font-size:11px;font-weight:bold;display:grid;place-items:center}
+    .tip-list .pill-y,.tip-list .pill-g{padding:0 7px;font-size:11.5px}
+    .lm-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+    .lm2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:#fff;border:1px solid #b6dbc9;border-radius:10px;padding:6px 2px;min-height:52px;text-align:center}
+    .lm2 b{width:22px;height:22px;border-radius:50%;background:var(--green2);color:#fff;font-size:12px;display:grid;place-items:center}
+    .lm2 span{font-size:10.5px;line-height:1.15;color:#33584d}
+    @media(max-width:1099px){
+      .tip-one-body{grid-template-columns:1fr}
+      .tip-col+.tip-col{border-left:0;padding-left:0;margin-left:0;border-top:1px solid #b6dbc9;padding-top:10px;margin-top:10px}
+    }
+    @media(max-width:899px){
+      .tip-one-head{padding:9px 12px}
+      .tip-one-body{padding:0 12px 12px}
+      .tip-list li{font-size:12.5px}
+      .lm-grid{gap:4px}
+      .lm2{min-height:46px;padding:5px 1px;border-radius:9px}
+      .lm2 b{width:20px;height:20px;font-size:11px}
+      .lm2 span{font-size:9.5px}
+    }
   </style>
 </head>
 <body class="app-mode">
@@ -481,7 +533,7 @@
         <div class="hi-meta"><span>◷ ± 5 menit</span><span>♧ Tanpa nama</span><span>✓ Sukarela</span></div>
       </div>
       <div class="hero-tools">
-        <button type="button" class="hero-btn" id="sideToggle" aria-controls="idPanel" title="Tampilkan / sembunyikan panel identitas"><span class="hb-ico">☰</span><span class="hb-lbl">Identitas</span><span class="hb-badge" id="idCount">0/6</span></button>
+        <button type="button" class="hero-btn" id="sideToggle" aria-controls="idPanel" title="Tampilkan / sembunyikan panel identitas"><span class="hb-ico">☰</span><span class="hb-lbl">Identitas</span><span class="hb-badge" id="idCount">0/2</span></button>
       </div>
     </div>
   </header>
@@ -508,40 +560,9 @@
         <button type="button" class="id-head" aria-expanded="false"><span class="id-label">Usia</span><span class="id-val">Pilih</span><span class="id-chev" aria-hidden="true">▾</span></button>
         <div class="id-body"><div class="chips" data-group="age" data-required="1"></div></div>
       </div>
-      <div class="id-card" data-field="education">
-        <button type="button" class="id-head" aria-expanded="false"><span class="id-label">Pendidikan terakhir <span class="opt">(opsional)</span></span><span class="id-val">Pilih</span><span class="id-chev" aria-hidden="true">▾</span></button>
-        <div class="id-body"><div class="chips" data-group="education"></div></div>
-      </div>
       <div class="id-card" data-field="job">
         <button type="button" class="id-head" aria-expanded="false"><span class="id-label">Pekerjaan <span class="opt">(opsional)</span></span><span class="id-val">Pilih</span><span class="id-chev" aria-hidden="true">▾</span></button>
         <div class="id-body"><div class="chips" data-group="job"></div></div>
-      </div>
-      <div class="id-card" data-field="respondent" data-req="1">
-        <button type="button" class="id-head" aria-expanded="false"><span class="id-label">Mengisi sebagai</span><span class="id-val">Pilih</span><span class="id-chev" aria-hidden="true">▾</span></button>
-        <div class="id-body"><div class="chips" data-group="respondent" data-required="1"></div></div>
-      </div>
-      <div class="id-card" data-field="visit" data-req="1">
-        <button type="button" class="id-head" aria-expanded="false"><span class="id-label">Jenis kunjungan</span><span class="id-val">Pilih</span><span class="id-chev" aria-hidden="true">▾</span></button>
-        <div class="id-body"><div class="chips" data-group="visit" data-required="1"></div></div>
-      </div>
-      <div class="id-card" data-field="payment" data-req="1">
-        <button type="button" class="id-head" aria-expanded="false"><span class="id-label">Cara bayar</span><span class="id-val">Pilih</span><span class="id-chev" aria-hidden="true">▾</span></button>
-        <div class="id-body"><div class="chips" data-group="payment" data-required="1"></div></div>
-      </div>
-      <div class="id-card" data-field="unit" data-req="1">
-        <button type="button" class="id-head" aria-expanded="false"><span class="id-label">Unit pelayanan yang dinilai</span><span class="id-val">Pilih</span><span class="id-chev" aria-hidden="true">▾</span></button>
-        <div class="id-body"><select id="unit" name="unit">
-          <option value="">Pilih unit pelayanan</option>
-          <option>Pendaftaran</option><option>Poli umum / infeksius</option><option>Poli gigi dan mulut</option>
-          <option>Kesehatan ibu dan anak (KIA)</option><option>Farmasi</option><option>Laboratorium</option>
-          <option>Konsultasi psikologi</option><option>Konsultasi gizi</option><option>Konsultasi sanitasi</option>
-          <option>Fisioterapi</option><option>Rawat umum / rawat inap</option><option>Rawat bersalin</option>
-          <option>IGD</option><option>Unit lainnya</option>
-        </select></div>
-      </div>
-      <div class="id-card" data-field="staffName">
-        <button type="button" class="id-head" aria-expanded="false"><span class="id-label">Nama petugas <span class="opt">(opsional)</span></span><span class="id-val">Pilih</span><span class="id-chev" aria-hidden="true">▾</span></button>
-        <div class="id-body"><input type="text" id="staffName" name="staffName" maxlength="100" placeholder="Nama petugas yang memberikan pelayanan"></div>
       </div>
     </section>
       </aside>
@@ -551,20 +572,24 @@
       <span id="draftText">Draf jawaban sebelumnya dipulihkan.</span>
       <button type="button" class="draft-new" id="draftNew">Mulai baru</button>
     </div>
-    <section class="tips" id="tips" aria-label="Petunjuk">
-      <div class="tip-grid">
-        <div class="tip-card">
-          <div class="tip-head"><span class="tip-ico">☑</span><b>Petunjuk pengisian</b></div>
-          <ol class="tip-steps">
-            <li>Lengkapi <b>identitas</b>: kartu <span class="pill-y">kuning</span> belum, <span class="pill-g">hijau</span> sudah.</li>
-            <li>Nilai semua pernyataan <b>A, B, dan C</b>.</li>
-            <li>Tekan <b>Kirim Penilaian</b>. Jika internet putus, jawaban jadi draf.</li>
-          </ol>
-        </div>
-        <div class="tip-card">
-          <div class="tip-head"><span class="tip-ico">✎</span><b>Cara menilai</b></div>
-          <p class="sub">Tap satu angka pada setiap pernyataan. Pilihan aktif berubah hijau.</p>
-          <div class="scale" id="scaleLegend"></div>
+    <section class="tips" id="tips" aria-label="Petunjuk pengisian dan cara menilai">
+      <div class="tip-one" id="tipOne">
+        <button type="button" class="tip-one-head" id="tipOneBtn" aria-expanded="true" aria-controls="tipOneBody">
+          <span class="tip-ico">☑</span><b>Petunjuk pengisian &amp; cara menilai</b><span class="tip-one-chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="tip-one-body" id="tipOneBody">
+          <div class="tip-col">
+            <div class="tip-sub">Langkah</div>
+            <ol class="tip-list">
+              <li><span class="tn">1</span><span>Lengkapi <b>identitas</b> — kartu <span class="pill-y">kuning</span> belum, <span class="pill-g">hijau</span> sudah</span></li>
+              <li><span class="tn">2</span><span>Tap <b>satu angka</b> di setiap pernyataan A, B, dan C</span></li>
+              <li><span class="tn">3</span><span>Tekan <b>Kirim Penilaian</b> — bila offline, jawaban jadi draf</span></li>
+            </ol>
+          </div>
+          <div class="tip-col">
+            <div class="tip-sub">Skala penilaian</div>
+            <div id="scaleLegend" class="lm-grid"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -657,7 +682,14 @@ document.querySelectorAll(".chips[data-group]").forEach(box=>{
   const g=box.dataset.group;
   box.innerHTML=CHOICES[g].map(v=>`<label class="chip"><input type="radio" name="${g}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join("");
 });
-$("scaleLegend").innerHTML=SCALE.map(o=>`<div class="scale-item"><strong>${o.value}</strong>${o.label}</div>`).join("");
+$("scaleLegend").innerHTML=SCALE.map(o=>`<div class="lm2"><b>${o.value}</b><span>${o.label}</span></div>`).join("");
+/* Kartu petunjuk: bisa dilipat, posisi terakhir diingat */
+(function(){
+  const KEY="kompasPublikTipFolded",box=$("tipOne"),btn=$("tipOneBtn");
+  function set(f){box.classList.toggle("folded",f);btn.setAttribute("aria-expanded",!f);try{localStorage.setItem(KEY,f?"1":"0")}catch(_){}}
+  let f=false;try{f=localStorage.getItem(KEY)==="1"}catch(_){}
+  set(f);btn.addEventListener("click",()=>set(!box.classList.contains("folded")));
+})();
 
 function ratingCards(name,scale){
   return scale.map(o=>`<label class="rating-card"><input type="radio" name="${name}" value="${o.value}"><span class="rating-number">${o.value}<span class="rating-label">${o.label}</span></span></label>`).join("");
@@ -673,7 +705,7 @@ $("c1Cards").innerHTML=ratingCards("C1",C1_SCALE);
 
 /* Semua isian wajib, dihitung otomatis */
 const REQUIRED_RADIOS=[...document.querySelectorAll('.chips[data-required="1"]')].map(b=>b.dataset.group).concat(ITEM_IDS,["C1"]);
-const TOTAL_REQUIRED=REQUIRED_RADIOS.length+1; // +1 = unit
+const TOTAL_REQUIRED=REQUIRED_RADIOS.length;
 function picked(name){const el=document.querySelector(`input[name="${name}"]:checked`);return el?el.value:"";}
 
 function setToday(){const d=new Date();$("date").value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
@@ -682,7 +714,7 @@ $("date").max=$("date").value;
 $("date").addEventListener("click",e=>{try{e.target.showPicker&&e.target.showPicker()}catch(_){}});
 
 /* ===== Panel identitas (sidebar kiri; di HP jadi panel geser) ===== */
-const ID_REQUIRED=["gender","age","respondent","visit","payment"];
+const ID_REQUIRED=["gender","age"];
 const isMobile=()=>window.matchMedia("(max-width:899px)").matches;
 const leftInline=()=>!isMobile();
 var panelHistory=false;
@@ -710,11 +742,11 @@ syncPanelButtons();
 
 function updateProgress(){
   if(typeof refreshCards==="function")refreshCards();
-  const idDone=ID_REQUIRED.filter(picked).length+($("unit").value?1:0);
-  const idTotal=ID_REQUIRED.length+1;
+  const idDone=ID_REQUIRED.filter(picked).length;
+  const idTotal=ID_REQUIRED.length;
   $("idCount").textContent=`${idDone}/${idTotal}`;
   $("idCount").classList.toggle("done",idDone===idTotal);
-  const done=REQUIRED_RADIOS.filter(picked).length+($("unit").value?1:0);
+  const done=REQUIRED_RADIOS.filter(picked).length;
   $("progressText").textContent=`${done}/${TOTAL_REQUIRED} terisi`;
   const st=$("status");if(st.classList.contains("err")&&st.dataset.kind==="missing"){const left=TOTAL_REQUIRED-done;if(left>0)st.textContent=`Masih ada ${left} isian yang belum dijawab.`;else showStatus(st,"",true);}
   $("progressBar").style.width=`${Math.round(done/TOTAL_REQUIRED*100)}%`;
@@ -725,8 +757,6 @@ const ID_CARDS=[...document.querySelectorAll(".id-card")];
 function cardValue(c){
   const f=c.dataset.field;
   if(f==="date"){const v=$("date").value;if(!v)return "";const [y,m,d]=v.split("-");return `${d}/${m}/${y}`;}
-  if(f==="unit")return $("unit").value;
-  if(f==="staffName")return $("staffName").value.trim();
   return picked(f);
 }
 function refreshCards(){
@@ -785,9 +815,9 @@ const DRAFT_KEY="kompasPublikDraft";
 const RADIO_NAMES=[...new Set([...document.querySelectorAll('#surveyForm input[type="radio"]')].map(r=>r.name))];
 function collectDraft(){
   const radios={};RADIO_NAMES.forEach(n=>{const v=picked(n);if(v)radios[n]=v;});
-  return {radios,unit:$("unit").value,staffName:$("staffName").value,date:$("date").value,id:currentId,savedAt:Date.now()};
+  return {radios,date:$("date").value,id:currentId,savedAt:Date.now()};
 }
-function hasAnswers(d){return Object.keys(d.radios).length||d.unit||d.staffName.trim();}
+function hasAnswers(d){return Object.keys(d.radios).length>0;}
 function saveDraft(){
   const d=collectDraft();
   try{hasAnswers(d)?localStorage.setItem(DRAFT_KEY,JSON.stringify(d)):localStorage.removeItem(DRAFT_KEY);}catch(_){}
@@ -798,8 +828,6 @@ function restoreDraft(){
   let d=null;try{d=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null")}catch(_){}
   if(!d||!d.radios)return;
   Object.entries(d.radios).forEach(([n,v])=>{const el=[...document.querySelectorAll(`input[name="${n}"]`)].find(r=>r.value===v);if(el)el.checked=true;});
-  if(d.unit)$("unit").value=d.unit;
-  if(d.staffName)$("staffName").value=d.staffName;
   if(d.date)$("date").value=d.date;
   if(d.id)currentId=d.id;
   $("draftText").textContent=`Draf jawaban yang belum terkirim dipulihkan (disimpan ${fmtTime(d.savedAt)}). Periksa lalu tekan Kirim Penilaian.`;
@@ -832,8 +860,7 @@ $("surveyForm").addEventListener("submit",async e=>{
   if(sending)return;
   const st=$("status");
   const missing=REQUIRED_RADIOS.filter(n=>!picked(n));
-  if(!$("unit").value)missing.push("unit");
-  const elOf=n=>n==="unit"?$("unit"):document.querySelector(`input[name="${n}"]`);
+  const elOf=n=>document.querySelector(`input[name="${n}"]`);
   missing.sort((a,b)=>elOf(a).compareDocumentPosition(elOf(b))&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);
   if(missing.length){
     showStatus(st,`Masih ada ${missing.length} isian yang belum dijawab.`,false,"missing");
@@ -855,7 +882,7 @@ $("surveyForm").addEventListener("submit",async e=>{
     date:$("date").value,
     gender:picked("gender"),age:picked("age"),education:picked("education"),job:picked("job"),
     respondent:picked("respondent"),visit:picked("visit"),payment:picked("payment"),
-    unit:$("unit").value,staffName:$("staffName").value.trim(),
+    unit:"",staffName:"",
     answers,
     c1:picked("C1"),c2:picked("recommend")
   };
